@@ -1,0 +1,244 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in
+ *   index.html and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-rose-ink: var(--rose-ink);
+  --color-taupe: var(--taupe);
+  --color-sage: var(--sage);
+  --color-tone-blush: var(--tone-blush);
+  --color-tone-sage: var(--tone-sage);
+  --color-tone-butter: var(--tone-butter);
+  --color-tone-lilac: var(--tone-lilac);
+  --color-tone-sky: var(--tone-sky);
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Cormorant Garamond", ui-serif, Georgia, serif;
+}
+
+:root {
+  --radius: 0.875rem;
+  --shadow-paper: 0 1px 2px oklch(0.35 0.02 40 / 0.06), 0 16px 34px -22px oklch(0.35 0.03 30 / 0.32);
+  --background: oklch(0.9796 0.0057 84.6);
+  --foreground: oklch(0.3214 0.0038 84.6);
+  --card: oklch(1.0000 0.0000 89.9);
+  --primary: oklch(0.8119 0.0358 22.3);
+  --primary-foreground: oklch(0.3214 0.0038 84.6);
+  --secondary: oklch(0.9325 0.0156 27.3);
+  --secondary-foreground: oklch(0.3214 0.0038 84.6);
+  --muted: oklch(0.9506 0.0091 78.3);
+  --muted-foreground: oklch(0.5130 0.0158 60.3);
+  --accent: oklch(0.9325 0.0156 27.3);
+  --accent-foreground: oklch(0.3214 0.0038 84.6);
+  --destructive: oklch(0.4908 0.1324 23.3);
+  --destructive-foreground: oklch(1.0000 0.0000 89.9);
+  --border: oklch(0.9111 0.0129 63.9);
+  --input: oklch(0.8485 0.0174 61.9);
+  --ring: oklch(0.5155 0.0721 12.7);
+  --rose-ink: oklch(0.4999 0.0702 9.9);
+  --taupe: oklch(0.6956 0.0257 63.3);
+  --sage: oklch(0.9074 0.0165 133.8);
+  --chart-1: oklch(0.5845 0.0854 14.2);
+  --chart-2: oklch(0.6425 0.0450 139.7);
+  --chart-3: oklch(0.6956 0.0257 63.3);
+  --chart-4: oklch(0.7069 0.0610 22.6);
+  --chart-5: oklch(0.6199 0.0357 235.6);
+  --tone-blush: oklch(0.9325 0.0156 27.3);
+  --tone-sage: oklch(0.9074 0.0165 133.8);
+  --tone-butter: oklch(0.9380 0.0238 88.2);
+  --tone-lilac: oklch(0.8913 0.0212 21.2);
+  --tone-sky: oklch(0.9136 0.0112 63.4);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --card-foreground: var(--foreground);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  color-scheme: dark;
+  --shadow-paper: 0 16px 34px -22px oklch(0 0 0 / 0.6);
+  --background: oklch(0.2568 0.0024 67.7);
+  --foreground: oklch(0.9511 0.0108 76.6);
+  --card: oklch(0.3025 0.0046 67.7);
+  --primary: oklch(0.6916 0.0516 7.4);
+  --primary-foreground: oklch(0.2568 0.0024 67.7);
+  --secondary: oklch(0.3366 0.0059 34.3);
+  --secondary-foreground: oklch(0.9511 0.0108 76.6);
+  --muted: oklch(0.3366 0.0059 34.3);
+  --muted-foreground: oklch(0.7566 0.0171 64.6);
+  --accent: oklch(0.3366 0.0059 34.3);
+  --accent-foreground: oklch(0.9511 0.0108 76.6);
+  --destructive: oklch(0.7506 0.0966 25.2);
+  --destructive-foreground: oklch(0.2568 0.0024 67.7);
+  --border: oklch(0.3865 0.0095 61.2);
+  --input: oklch(0.4427 0.0113 62.4);
+  --ring: oklch(0.6916 0.0516 7.4);
+  --rose-ink: oklch(0.7934 0.0459 7.8);
+  --taupe: oklch(0.6144 0.0208 62.3);
+  --sage: oklch(0.7550 0.0333 139.4);
+  --chart-1: oklch(0.6916 0.0516 7.4);
+  --chart-2: oklch(0.7550 0.0333 139.4);
+  --chart-3: oklch(0.7758 0.0289 67.4);
+  --chart-4: oklch(0.8119 0.0358 22.3);
+  --chart-5: oklch(0.7464 0.0273 235.5);
+  --tone-blush: oklch(0.3531 0.0159 5.6);
+  --tone-sage: oklch(0.3616 0.0193 136.2);
+  --tone-butter: oklch(0.3654 0.0194 86.5);
+  --tone-lilac: oklch(0.3721 0.0201 3.7);
+  --tone-sky: oklch(0.3553 0.0076 59.4);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --card-foreground: var(--foreground);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-image: radial-gradient(color-mix(in oklab, var(--taupe) 22%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.005em;
+  }
+
+  .font-script {
+    font-style: italic;
+    font-weight: 600;
+  }
+}
+
+/* A sheet of scrapbook paper. */
+@utility paper {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-paper);
+}
+
+/* A strip of washi tape across the top edge. */
+@utility tape {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -0.65rem;
+    left: 50%;
+    width: 5.5rem;
+    height: 1.3rem;
+    transform: translateX(-50%) rotate(-2.5deg);
+    background: repeating-linear-gradient(
+      45deg,
+      color-mix(in oklab, var(--tone-blush) 85%, transparent) 0 6px,
+      color-mix(in oklab, var(--tone-butter) 80%, transparent) 6px 12px
+    );
+    opacity: 0.9;
+  }
+}
+
+/* Lined journal paper. */
+@utility ruled {
+  line-height: 1.75rem;
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(1.75rem - 1px),
+    color-mix(in oklab, var(--border) 90%, transparent) calc(1.75rem - 1px) 1.75rem
+  );
+  background-attachment: local;
+}
