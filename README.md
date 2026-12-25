@@ -1,43 +1,67 @@
-# daynest
+# Daynest
 
-a little home for every part of you.
+Daynest is a personal life planner that brings everyday planning, journaling, studying, habit tracking, and personal goals together in one place.
 
-react + vite + typescript, with supabase for sign-in, database and photos.
+Designed with a clean and intuitive interface, it helps users organize their routines, track progress, and manage different aspects of daily life.
 
-## 1. supabase
+**Live Website:** https://daynest-phi.vercel.app/
 
-1. create a project at supabase.com.
-2. open sql editor, paste all of `supabase-setup.sql`, and run it once.
-3. copy the project url and the publishable (or anon) key. never use the secret or service_role key here.
+## Features
 
-## 2. run it on your computer (optional)
+- Dashboard for daily tasks and progress.
+- Calendar for managing schedules and events.
+- Diary and memories for personal journaling.
+- Study planner for organizing academic work.
+- Habit and wellness tracking.
+- Goal management and vision boards.
+- Quick Add for capturing tasks and ideas.
+- User authentication with email and Google sign-in.
+- Responsive design with light and dark themes.
 
-copy `.env.example` to `.env`, fill in the two values, then:
+## Tech Stack
 
-    npm install
-    npm run dev
+- **Frontend:** React, TypeScript, Vite
+- **Styling:** Tailwind CSS, shadcn/ui
+- **Backend & Database:** Supabase
+- **Authentication:** Supabase Auth, Google OAuth
+- **Charts:** Recharts
+- **Deployment:** Vercel
+- **Version Control:** Git and GitHub
 
-## 3. put it online
+## Local Setup
 
-1. push this folder to a new github repository.
-2. import it in vercel (framework: vite) and add the two values from `.env.example` as environment variables.
-3. deploy, and note your site address.
+1. Clone the repository:
 
-## 4. tell supabase your address
+   ```bash
+   git clone https://github.com/25f2006483/daynest.git
+   cd daynest
+   ```
 
-under authentication, url configuration:
+2. Install dependencies:
 
-- site url: your site address
-- redirect urls: your site address followed by `/**`
+   ```bash
+   npm install
+   ```
 
-keep email confirmation switched on.
+3. Create a `.env.local` file in the project root:
 
-## 5. google sign-in
+   ```env
+   VITE_SUPABASE_URL=your_supabase_project_url
+   VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+   ```
 
-1. in google cloud console, create an oauth client (web application).
-2. add the callback url shown on supabase's google provider page as an authorised redirect uri.
-3. paste the client id and secret into supabase's google provider and enable it.
+4. Configure your Supabase project and database using `supabase-setup.sql`.
 
-## before inviting other people
+5. Start the development server:
 
-supabase's built-in email sender is only for trying things out. add your own smtp provider under authentication settings so confirmation and reset emails reach everyone.
+   ```bash
+   npm run dev
+   ```
+
+## Deployment
+
+Daynest is deployed using Vercel, with Supabase handling authentication and database services.
+
+---
+
+Developed as a personal project.
